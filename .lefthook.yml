@@ -1,0 +1,4 @@
+pre-commit:
+  commands:
+    check-config:
+      run: python3 scripts/check_config.py
