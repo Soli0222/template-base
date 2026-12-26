@@ -11,3 +11,21 @@
 App 鍵の登録は不要。release はこのリポジトリの GITHUB_TOKEN で作成する。管理から外すときは `repo-baseline` topic を外す。
 
 このテンプレートは特定の言語や公開先を仮定しない。`version.txt` を release-please で更新し、GitHub Release だけを作成する。
+
+## ローカル QA
+
+リポジトリのルートで実行する。Python 3 と Git があれば、GitHub 認証、追加パッケージ、環境変数は不要。
+
+```sh
+python3 scripts/check_config.py
+```
+
+JSON と `version.txt` が正しければ終了コード 0。テンプレートまたは初期化前のリポジトリでは、initializer も検証する。
+
+```sh
+python3 .github/template/test_init.py
+```
+
+テストは一時ディレクトリだけで展開し、成功時に `OK` を表示する。停止するサービスはない。生成先では初期化後にこのテストファイルは削除される。
+
+[Lefthook](https://lefthook.dev/installation/) を使う場合は、インストール後に `lefthook install` を一度実行する。コミット前の設定チェックは `lefthook run pre-commit` でも実行できる。
