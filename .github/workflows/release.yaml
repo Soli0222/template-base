@@ -1,0 +1,21 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-pipeline-${{ github.repository }}
+  queue: max
+
+jobs:
+  release:
+    if: github.event.repository.is_template == false
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: Soli0222/shared-workflows/.github/workflows/release-please.yaml@v2.0.0
